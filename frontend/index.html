@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- SEO -->
+  <title>EngVoiceAI — AI English Speaking Practice</title>
+  <meta name="description" content="Practice your English speaking and writing with Aria, an AI-powered English tutor. Get instant grammar corrections and natural language feedback." />
+  <meta name="keywords" content="English practice, AI tutor, grammar correction, speak English, language learning" />
+  <meta property="og:title" content="EngVoiceAI — AI English Speaking Practice" />
+  <meta property="og:description" content="Speak or type in English and get instant AI corrections and feedback from Aria, your personal English tutor." />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+</head>
+<body>
+
+  <!-- ── Sidebar Overlay (mobile) ─────────────────────────────────────────── -->
+  <div class="sidebar-overlay" id="sidebar-overlay" role="presentation"></div>
+
+  <!-- ── Sidebar ──────────────────────────────────────────────────────────── -->
+  <aside class="sidebar" id="sidebar" aria-label="Application sidebar">
+
+    <!-- Logo -->
+    <div class="sidebar-logo">
+      <div class="logo-icon" aria-hidden="true">🎓</div>
+      <div class="logo-text">
+        <h1>EngVoiceAI</h1>
+        <span>Powered by Gemini</span>
+      </div>
+    </div>
+
+    <!-- Session Stats -->
+    <div class="sidebar-stats" role="region" aria-label="Session statistics">
+      <div class="stat-card">
+        <div class="stat-icon" aria-hidden="true">💬</div>
+        <div class="stat-info">
+          <div class="value" id="stat-messages">0</div>
+          <div class="label">Messages</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" aria-hidden="true">✅</div>
+        <div class="stat-info">
+          <div class="value" id="stat-corrections">0</div>
+          <div class="label">Corrections</div>
+        </div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-icon" aria-hidden="true">⏱️</div>
+        <div class="stat-info">
+          <div class="value" id="stat-time">00:00</div>
+          <div class="label">Session Time</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Practice Tips -->
+    <div class="sidebar-tips" role="complementary" aria-label="Practice tips">
+      <p class="tips-title">Practice Tips</p>
+      <div class="tip-item">
+        <span class="tip-bullet">◆</span>
+        Speak naturally — don't worry about perfection!
+      </div>
+      <div class="tip-item">
+        <span class="tip-bullet">◆</span>
+        Read corrections aloud to build muscle memory.
+      </div>
+      <div class="tip-item">
+        <span class="tip-bullet">◆</span>
+        Ask Aria to help with idioms and phrasal verbs.
+      </div>
+      <div class="tip-item">
+        <span class="tip-bullet">◆</span>
+        Try using the microphone for real speaking practice.
+      </div>
+      <div class="tip-item">
+        <span class="tip-bullet">◆</span>
+        Daily 10-minute sessions show the fastest progress.
+      </div>
+    </div>
+
+    <!-- Footer actions -->
+    <div class="sidebar-footer">
+      <button class="btn-reset" id="clear-history-btn" aria-label="Clear conversation history">
+        🗑️ Clear Conversation
+      </button>
+    </div>
+  </aside>
+
+  <!-- ── Main Area ─────────────────────────────────────────────────────────── -->
+  <main class="main" role="main">
+
+    <!-- Header -->
+    <header class="header" role="banner">
+      <div class="header-left">
+        <!-- Mobile hamburger -->
+        <button class="hamburger" id="hamburger-btn" aria-label="Toggle sidebar" aria-expanded="false">
+          ☰
+        </button>
+        <div class="ai-status" role="status" aria-live="polite">
+          <div class="status-dot" id="status-dot" aria-hidden="true"></div>
+          <div>
+            <div class="ai-name">Aria</div>
+            <div class="ai-role" id="ai-status-text">English Tutor • Online</div>
+          </div>
+        </div>
+      </div>
+      <div class="header-right">
+        <!-- TTS language selector -->
+        <select id="voice-select"
+          aria-label="Select text-to-speech voice"
+          style="
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text-secondary);
+            font-size: 0.78rem;
+            padding: 6px 10px;
+            cursor: pointer;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+          ">
+          <option value="">🔊 Default Voice</option>
+        </select>
+
+        <!-- Dark / Light toggle -->
+        <button class="icon-btn" id="theme-btn" aria-label="Toggle dark/light mode" title="Toggle theme">
+          🌙
+        </button>
+      </div>
+    </header>
+
+    <!-- Messages -->
+    <section
+      class="messages-container"
+      id="messages-container"
+      role="log"
+      aria-label="Chat messages"
+      aria-live="polite"
+      aria-atomic="false"
+    >
+      <!-- Welcome Screen (hidden once chat starts) -->
+      <div class="welcome-screen" id="welcome-screen">
+        <div class="welcome-icon" aria-hidden="true">🎙️</div>
+        <h2>Hi! I'm Aria</h2>
+        <p>
+          Your AI English tutor. Speak or type anything in English and I'll chat
+          with you, correct your mistakes, and help you improve every session.
+        </p>
+        <div class="suggestion-chips" role="list" aria-label="Suggested topics">
+          <button class="chip" role="listitem" data-text="Tell me about yourself">💡 Tell me about yourself</button>
+          <button class="chip" role="listitem" data-text="What did you do yesterday?">📅 What did you do yesterday?</button>
+          <button class="chip" role="listitem" data-text="I want to improve my speaking skills">🎯 Improve my speaking</button>
+          <button class="chip" role="listitem" data-text="Can you teach me some English idioms?">📚 English idioms</button>
+          <button class="chip" role="listitem" data-text="Let's talk about movies and TV shows">🎬 Movies & TV</button>
+          <button class="chip" role="listitem" data-text="How do I describe my daily routine?">🌅 Daily routine</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Input Area -->
+    <div class="input-area" role="form" aria-label="Message input">
+      <div class="input-wrapper">
+        <!-- Microphone button -->
+        <button
+          id="mic-btn"
+          aria-label="Start voice recording"
+          title="Click to speak"
+        >🎤</button>
+
+        <!-- Text input -->
+        <textarea
+          id="user-input"
+          placeholder="Type in English or click 🎤 to speak…"
+          rows="1"
+          aria-label="Your message"
+          autocomplete="off"
+          spellcheck="true"
+        ></textarea>
+
+        <!-- Send button -->
+        <button id="send-btn" aria-label="Send message" title="Send" disabled>
+          ➤
+        </button>
+      </div>
+      <p class="input-hint">Press <kbd>Enter</kbd> to send &nbsp;|&nbsp; <kbd>Shift+Enter</kbd> for new line</p>
+    </div>
+
+  </main>
+
+  <!-- ── Toast Notification ────────────────────────────────────────────────── -->
+  <div class="toast" id="toast" role="alert" aria-live="assertive"></div>
+
+  <!-- ── Script ────────────────────────────────────────────────────────────── -->
+  <script src="script.js"></script>
+</body>
+</html>
